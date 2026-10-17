@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── AURA brand tokens (Premium Red-Black) ── */
+  --color-aura-bg: #0a0404;                 /* deep black with tiny red tint */
+  --color-aura-bg-top: #2a0a0a;             /* dark red top */
+  --color-aura-surface: #140808;            /* card surface */
+  --color-aura-surface-deep: #080202;       /* deeper black */
+  --color-aura-glow: #e11d48;               /* strong red glow */
+  --color-aura-primary: #e11d48;            /* main red */
+  --color-aura-primary-dark: #be123c;       /* darker red */
+  --color-aura-primary-light: #fb7185;      /* light red / hover */
+  --color-aura-secondary: #f43f5e;          /* secondary red-pink */
+  --color-aura-text: #ffffff;
+  --color-aura-muted: #a1a1aa;              /* soft grey text */
+  --color-aura-muted-dark: #71717a;
+  --color-aura-border: rgba(225, 29, 72, 0.25);
+
+  --font-sans: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --animate-float-slow: floatSlow 6s ease-in-out infinite;
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+    50% { transform: translateY(-15px) scale(1.2); opacity: 0.9; }
+  }
+}
+
+@layer base {
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-aura-bg);
+    color: var(--color-aura-text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(225, 29, 72, 0.18) 0%, transparent 55%),
+      linear-gradient(180deg, #1a0606 0%, #0a0404 50%, #050202 100%);
+    background-attachment: fixed;
+  }
+
+  /* Hide native scrollbar */
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+}
