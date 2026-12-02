@@ -1,20 +1,22 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# AURA Energy Drink
 
-# Run and deploy your AI Studio app
+The AURA brand website, built with React, TypeScript, and Vite. Product artwork is served from `public/assets`.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/002db213-b0e0-4526-bd46-1f1ecfa4f44e
+```sh
+npm install
+npm run dev
+```
 
-## Run Locally
+## Checks and production build
 
-**Prerequisites:**  Node.js
+```sh
+npm run lint
+npm run build
+npm run preview
+```
 
+## Contact enquiries
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The contact form opens a prefilled email in the visitor's default mail app. Set `VITE_CONTACT_EMAIL` in the deployment environment to the public AURA enquiries address before launch. The site does not process orders or payments; connect a real commerce provider before advertising online checkout.

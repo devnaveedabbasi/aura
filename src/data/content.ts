@@ -1,9 +1,7 @@
-// data/content.ts
-
 export const BRAND = {
   name: 'AURA',
-  badge: 'Now on TikTok Shop',
-  shopLabel: 'Shop on TikTok',
+  badge: 'Unleash the Aura',
+  shopLabel: 'Shop the range',
 };
 
 const toRgb = (hex: string) => {
@@ -46,6 +44,12 @@ const makeTheme = (hex: string) => ({
   stripTo: 'rgba(0,0,0,0.4)',
 });
 
+
+/**
+ * Hero slides. Every product photo in /public/assets/hero is Classic Aura,
+ * so the hero tells one product's story across three shots instead of
+ * labelling the same can as three different flavours.
+ */
 export const FLAVORS = [
   {
     id: 'classic-aura',
@@ -53,178 +57,89 @@ export const FLAVORS = [
     tagline: 'THE ORIGINAL. THE ICON.',
     headline: 'UNLEASH THE AURA',
     subline:
-      'Meet the original bold flavor. A refreshing, full-bodied taste made for those who bring their own energy to every moment.',
+      'Meet the original AURA energy drink: a bold, refreshing classic made for people who bring their own energy.',
     features: [
-      {
-        title: 'Bold Original Taste',
-        text: 'A distinctive classic flavor with a refreshing finish.',
-      },
-      {
-        title: 'Made for Your Momentum',
-        text: 'A convenient companion for busy days and active routines.',
-      },
-      {
-        title: 'Vitamin Enriched',
-        text: 'Contains B3, B5, B6 and B12 vitamins.',
-      },
+      { title: 'The Original', text: 'The signature AURA energy drink, with a distinctive classic taste.' },
+      { title: 'Made for Your Momentum', text: 'A convenient can for days that do not slow down.' },
+      { title: 'Own Your Moment', text: 'Bring the unmistakable AURA attitude wherever you go.' },
     ],
     stats: [
       { n: '01', title: 'The Original', text: 'The signature AURA experience.' },
-      { n: '02', title: 'Bold Flavor', text: 'A distinctive, refreshing taste.' },
-      { n: '03', title: 'B-Vitamins', text: 'Includes B3, B5, B6 and B12.' },
+      { n: '02', title: 'Bold Taste', text: 'A distinctive, refreshing classic.' },
+      { n: '03', title: '250 ml', text: 'Ready when you are.' },
     ],
-    src: '/assets/hero/21.png',
-    theme: makeTheme('#FF0000'),
+    src: '/assets/hero/da98c9ec-e656-4723-904a-f35beb820b0b-Photoroom.png',
+    theme: makeTheme('#e21d2b'),
   },
-
   {
-    id: 'crimson-surge',
-    name: 'Crimson Surge',
-    tagline: 'BOLD TASTE. BIG ENERGY.',
-    headline: 'FEEL THE SURGE',
+    id: 'classic-aura-cold',
+    name: 'Classic Aura',
+    tagline: 'ORIGINAL ENERGY BLEND.',
+    headline: 'CRACK IT COLD',
     subline:
-      'Turn up the intensity with Crimson Surge. A striking red identity and a bold flavor experience made to stand out from the crowd.',
+      'Ice-cold, straight from the fridge. The original energy blend, poured with the attitude the can promised.',
     features: [
-      {
-        title: 'Intense Flavor',
-        text: 'A bold taste profile for those who like to make a statement.',
-      },
-      {
-        title: 'Standout Character',
-        text: 'A vibrant red look with unmistakable AURA attitude.',
-      },
-      {
-        title: 'Vitamin Enriched',
-        text: 'Contains B3, B5, B6 and B12 vitamins.',
-      },
+      { title: 'Original Energy Blend', text: 'The recipe that started the AURA range.' },
+      { title: 'Best Served Cold', text: 'Chill it, crack it, and get moving.' },
+      { title: 'One Can, Any Moment', text: 'Training, studying, driving or the late shift.' },
     ],
     stats: [
-      { n: '01', title: 'Crimson Identity', text: 'A bold, unmistakable red.' },
-      { n: '02', title: 'Full Character', text: 'A flavor experience with attitude.' },
-      { n: '03', title: 'B-Vitamins', text: 'Includes B3, B5, B6 and B12.' },
+      { n: '01', title: 'Original Blend', text: 'Where the range began.' },
+      { n: '02', title: 'Served Cold', text: 'Crisp from the first sip.' },
+      { n: '03', title: '250 ml', text: 'Fits every bag.' },
     ],
-    src: '/assets/hero/21.png',
-    theme: makeTheme('#E60000'),
+    src: '/assets/hero/122.png',
+    theme: makeTheme('#ef3340'),
   },
-
   {
-    id: 'wild-ignite',
-    name: 'Wild Ignite',
-    tagline: 'BREAK ROUTINE. OWN THE MOMENT.',
-    headline: 'IGNITE YOUR WILD SIDE',
+    id: 'classic-aura-move',
+    name: 'Classic Aura',
+    tagline: 'MADE FOR YOUR NEXT MOVE.',
+    headline: 'OWN YOUR NEXT MOVE',
     subline:
-      'Meet Wild Ignite, the daring member of the AURA lineup. Expressive, adventurous and built around a flavor identity that refuses to blend in.',
+      'For the people who show up first and leave last. Keep a can close and let your energy do the talking.',
     features: [
-      {
-        title: 'Wild Character',
-        text: 'A distinctive identity inspired by bold, adventurous energy.',
-      },
-      {
-        title: 'Made to Stand Out',
-        text: 'A deep red aesthetic with an unmistakable presence.',
-      },
-      {
-        title: 'Everyday Companion',
-        text: 'A refreshing option for your everyday routine.',
-      },
+      { title: 'Bold by Design', text: 'Matte black, chrome and red. You will know it on the shelf.' },
+      { title: 'The Markhor Mark', text: 'A mountain climber on every can, built for steep days.' },
+      { title: 'Go Your Own Way', text: 'Made for people who do things a little differently.' },
     ],
     stats: [
-      { n: '01', title: 'Wild Spirit', text: 'For a bold, expressive lifestyle.' },
-      { n: '02', title: 'Deep Red', text: 'A powerful visual identity.' },
-      { n: '03', title: 'Pure Character', text: 'Distinctive AURA personality.' },
+      { n: '01', title: 'Classic Aura', text: 'The flagship can.' },
+      { n: '02', title: 'Markhor Mark', text: 'Our mountain mascot.' },
+      { n: '03', title: '250 ml', text: 'Unleash your next move.' },
     ],
-    src: '/assets/hero/21.png',
-    theme: makeTheme('#8B0000'),
-  },
-
-  {
-    id: 'pomegranate-acai',
-    name: 'Pomegranate Acai',
-    tagline: 'DEEP FLAVOR. DISTINCTIVE AURA.',
-    headline: 'DISCOVER THE DEEPER SIDE',
-    subline:
-      'Explore the rich-inspired character of Pomegranate Acai. A deep, dramatic color story paired with a fruit-inspired flavor identity.',
-    features: [
-      {
-        title: 'Fruit-Inspired Identity',
-        text: 'Inspired by the distinctive character of pomegranate and acai.',
-      },
-      {
-        title: 'Rich Visual Character',
-        text: 'Deep burgundy tones create an elegant, bold presence.',
-      },
-      {
-        title: 'A Different Experience',
-        text: 'A distinctive addition to the AURA flavor collection.',
-      },
-    ],
-    stats: [
-      { n: '01', title: 'Fruit Inspired', text: 'Pomegranate and acai character.' },
-      { n: '02', title: 'Deep Burgundy', text: 'A rich and dramatic palette.' },
-      { n: '03', title: 'Distinctive Blend', text: 'A unique flavor identity.' },
-    ],
-    src: '/assets/hero/21.png',
-    theme: makeTheme('#4A0404'),
-  },
-
-  {
-    id: 'sweet-watermelon',
-    name: 'Sweet Watermelon',
-    tagline: 'FRESH VIBES. SUMMER ENERGY.',
-    headline: 'MAKE EVERY MOMENT REFRESHING',
-    subline:
-      'Bring a brighter mood to your day with Sweet Watermelon. A playful, summery flavor identity with a vibrant and refreshing personality.',
-    features: [
-      {
-        title: 'Summer-Inspired',
-        text: 'A bright identity inspired by the spirit of summer.',
-      },
-      {
-        title: 'Fresh Personality',
-        text: 'Playful watermelon-inspired character and color.',
-      },
-      {
-        title: 'Bright & Bold',
-        text: 'A vibrant addition to the AURA collection.',
-      },
-    ],
-    stats: [
-      { n: '01', title: 'Summer Mood', text: 'Bright, playful visual character.' },
-      { n: '02', title: 'Watermelon Inspired', text: 'A recognizable fruit identity.' },
-      { n: '03', title: 'Vibrant Color', text: 'A lively watermelon-red palette.' },
-    ],
-    src: '/assets/hero/21.png',
-    theme: makeTheme('#FF6666'),
-  },
-
-  {
-    id: 'dragonfruit-plum',
-    name: 'Dragonfruit Plum',
-    tagline: 'UNEXPECTED FLAVOR. UNDENIABLE STYLE.',
-    headline: 'DARE TO BE DIFFERENT',
-    subline:
-      'Step into a more expressive side of AURA with Dragonfruit Plum. A vivid magenta identity inspired by adventurous fruit flavors and creative individuality.',
-    features: [
-      {
-        title: 'Adventurous Identity',
-        text: 'A distinctive concept inspired by dragonfruit and plum.',
-      },
-      {
-        title: 'Vivid Character',
-        text: 'Expressive magenta tones with a modern edge.',
-      },
-      {
-        title: 'Made to Be Different',
-        text: 'A standout personality within the AURA lineup.',
-      },
-    ],
-    stats: [
-      { n: '01', title: 'Fruit Inspired', text: 'Dragonfruit and plum character.' },
-      { n: '02', title: 'Vivid Magenta', text: 'A striking, expressive palette.' },
-      { n: '03', title: 'Unique Identity', text: 'A bold alternative to the ordinary.' },
-    ],
-    src: '/assets/hero/21.png',
-    theme: makeTheme('#D01C8B'),
+    src: '/assets/hero/93.png',
+    theme: makeTheme('#a80e24'),
   },
 ] as const;
 
+/**
+ * The wider range, taken from the lineup photo (/assets/about-me.png).
+ * `slot` is the can's column in that photo, used to crop it with CSS.
+ */
+export interface RangeFlavor {
+  id: string;
+  name: string;
+  notes: string;
+  color: string;
+  slot: number | null; // null = use its own photo (Classic Aura)
+  src?: string;
+}
+
+export const LINEUP_SRC = '/assets/about-me.png';
+
+export const RANGE: RangeFlavor[] = [
+  {
+    id: 'classic-aura',
+    name: 'Classic Aura',
+    notes: 'The original energy blend. Where it all started.',
+    color: '#e21d2b',
+    slot: null,
+    src: '/assets/hero/da98c9ec-e656-4723-904a-f35beb820b0b-Photoroom.png',
+  },
+  { id: 'crimson-surge', name: 'Crimson Surge', notes: 'A deep red twist on the original energy blend.', color: '#e0353d', slot: 0 },
+  { id: 'wild-ignite', name: 'Wild Ignite', notes: 'Black cherry and raspberry, the bold side of AURA.', color: '#c1213a', slot: 1 },
+  { id: 'pomegranate-acai', name: 'Pomegranate Acai', notes: 'Rich pomegranate meets dark açaí berry.', color: '#9b1f45', slot: 2 },
+  { id: 'sweet-watermelon', name: 'Sweet Watermelon', notes: 'Bright, juicy watermelon with an energy kick.', color: '#f2553f', slot: 3 },
+  { id: 'dragonfruit-plum', name: 'Dragonfruit Plum', notes: 'Tropical dragonfruit and ripe plum.', color: '#d63a86', slot: 4 },
+];

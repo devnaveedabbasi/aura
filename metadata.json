@@ -1,6 +1,6 @@
 {
-  "name": "Evoca - Taste the rush",
-  "description": "Ultra Premium Drink Serving You Since 2003. Made with natural mineral water and black seed extract.",
+  "name": "AURA Energy Drink",
+  "description": "Discover the AURA energy drink range: Classic Aura, AURA Punch, and Wild Ignite.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

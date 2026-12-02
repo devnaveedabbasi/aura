@@ -15,10 +15,22 @@
   --color-aura-muted: #a1a1aa;              /* soft grey text */
   --color-aura-muted-dark: #71717a;
   --color-aura-border: rgba(225, 29, 72, 0.25);
+  --color-aura-ember: #e21d2b;               /* can red */
+  --color-aura-crimson: #8a0f1c;            /* deep can red */
+  --color-aura-silver: #c9cacd;             /* logo chrome */
+  --color-aura-bone: #f3f1ef;
 
   --font-sans: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Archivo', 'Poppins', system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-float-slow: floatSlow 6s ease-in-out infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
 
   @keyframes floatSlow {
     0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
@@ -34,7 +46,7 @@
   }
 
   html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -51,4 +63,51 @@
   /* Hide native scrollbar */
   html { scrollbar-width: none; }
   html::-webkit-scrollbar { display: none; }
+}
+
+@layer base {
+  ::selection { background: var(--color-aura-ember); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-aura-silver); outline-offset: 3px; }
+  html { -webkit-tap-highlight-color: transparent; }
+  button, a { touch-action: manipulation; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  section[id] { scroll-margin-top: 6rem; }
+  input, textarea, select { caret-color: var(--color-aura-ember); }
+  select option { background: #140808; color: #fff; }
+}
+
+@layer components {
+  /* Wide display voice, echoing the logotype on the can */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+  .display-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-aura-silver);
+  }
+  .skip-link {
+    position: fixed; left: 1rem; top: 1rem; z-index: 100;
+    transform: translateY(-200%);
+    background: #fff; color: #000; padding: 0.75rem 1.25rem; border-radius: 999px; font-weight: 600;
+  }
+  .skip-link:focus-visible { transform: none; }
+}
+
+@media (pointer: fine) {
+  html { overscroll-behavior: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-aos] { opacity: 1 !important; transform: none !important; }
 }

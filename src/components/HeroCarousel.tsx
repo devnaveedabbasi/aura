@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FLAVORS } from '../data/content';
@@ -15,6 +15,7 @@ interface HeroCarouselProps {
 
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   onExploreFlavors,
+  onWatchCampaign,
   header,
 }) => {
   // index     → drives theme / glow / dots (changes as soon as scroll crosses a step)
@@ -23,7 +24,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   const [textIndex, setTextIndex] = useState(0);
   const indexRef = useRef(0);
   const reduceMotion = useRef(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const stRef = useRef<ScrollTrigger | null>(null);
   const canRefs = useRef<(HTMLDivElement | null)[]>([]);
   const floatRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -87,8 +88,10 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     };
   }, []);
 
-  /* ─────────────── SCROLL: PIN + SCRUB ─────────────── */
-  useEffect(() => {
+  /* ─────────────── SCROLL: PIN + SCRUB ───────────────
+   * Layout effect so this pin is created before later sections' pins
+   * (useGSAP also runs as a layout effect), keeping their start positions right. */
+  useLayoutEffect(() => {
     const root = sectionRef.current;
     if (!root) return;
 
@@ -96,7 +99,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     const steps = cans.length - 1;
     if (steps < 1) return;
 
-    const reduce = reduceMotion.current;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const textEls = () =>
       [textLeftRef.current, textRightRef.current].filter(
         Boolean
@@ -139,6 +142,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           end: () => `+=${window.innerHeight * steps * 0.85}`,
           pin: true,
           pinSpacing: true,
+          refreshPriority: 10,
           scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -234,12 +238,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
   /* ─────────────── RENDER ─────────────── */
   return (
-    <main
+    <div
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#1a0505] text-white"
     >
-      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col justify-center">
-        <section className="relative w-full overflow-hidden rounded-[2rem] border border-white/5 bg-gradient-to-b from-[#050000] via-[#0d0404] to-[#140505] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.85)]">
+      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1400px] flex-col justify-center">
+        <div className="relative flex min-h-svh w-full flex-col overflow-hidden rounded-[2rem] border border-white/5 bg-gradient-to-b from-[#050000] via-[#0d0404] to-[#140505] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.85)]">
           {/* Dynamic atmosphere — colors change with flavor */}
           <div className="pointer-events-none absolute inset-0 transition-all duration-700">
             <div
@@ -254,7 +258,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
           {header}
 
-          <div className="relative px-6 pb-1 sm:px-10 lg:px-14">
+          <div className="relative flex flex-1 flex-col justify-center px-6 pb-1 pt-24 sm:px-10 sm:pt-28 lg:px-14">
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-4">
               {/* LEFT — Text (crossfades on change) */}
               <div
@@ -269,10 +273,10 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   {textFlavor.subline}
                 </p>
 
-                <div className="mt-2">
+                <div className="mt-2 flex flex-wrap gap-3">
                   <button
                     onClick={onExploreFlavors}
-                    className="rounded-md border border-white/10 px-7 py-3 text-sm font-bold uppercase tracking-widest text-white transition-all duration-500 active:scale-[0.97]"
+                    className="rounded-md border border-white/10 px-7 py-3 text-sm font-bold uppercase tracking-widest text-white transition-[background,box-shadow,transform] duration-500 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     style={{
                       background: `linear-gradient(to bottom, ${theme.base}, ${theme.dark})`,
                       boxShadow: `0 10px 30px -8px ${theme.glow}`,
@@ -286,8 +290,16 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                       e.currentTarget.style.boxShadow = `0 10px 30px -8px ${theme.glow}`;
                     }}
                   >
-                    Explore {textFlavor.name}
+                    Explore the range
                   </button>
+                  {onWatchCampaign && (
+                    <button
+                      onClick={onWatchCampaign}
+                      className="rounded-md border border-white/20 px-6 py-3 text-sm font-bold uppercase tracking-widest text-white/85 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      Find a stockist
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -308,7 +320,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 <div className="relative -ml-8 h-[360px] sm:h-[420px] lg:h-[450px] w-full max-w-[380px] mx-auto flex items-center justify-center">
                   {FLAVORS.map((can, i) => (
                     <div
-                      key={can.name}
+                      key={can.id}
                       ref={(el) => {
                         canRefs.current[i] = el;
                       }}
@@ -337,7 +349,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                         />
                         <img
                           src={can.src}
-                          alt={can.name}
+                          alt={i === 0 ? `${can.name} energy drink can` : ""}
                           width={400}
                           height={680}
                           decoding="async"
@@ -358,7 +370,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 <div className="relative z-20 mt-2 flex items-center justify-center gap-2">
                   {FLAVORS.map((can, i) => (
                     <button
-                      key={can.name}
+                      key={can.id}
                       onClick={() => goTo(i)}
                       aria-label={`Show ${can.name}`}
                       aria-current={i === index}
@@ -452,8 +464,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               ))}
             </div>
           </div>
-        </section>
+        </div>
       </div>
-    </main>
+    </div>
   );
 };
