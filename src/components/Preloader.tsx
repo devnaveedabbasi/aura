@@ -156,14 +156,17 @@ export function Preloader({ onReveal, onDone }: PreloaderProps) {
       </div>
 
       {/* Footer row: tagline + big counter */}
-      <div className="relative flex items-end justify-between gap-6 px-6 pb-6 sm:px-12 sm:pb-10">
-        <p className="pl-foot max-w-[14rem] pb-2 text-sm leading-relaxed text-white/55 sm:pb-4">
+      {/* Phones: tagline on its own line, counter gets the full row.
+          sm and up: side by side. */}
+      <div className="relative flex flex-col items-end gap-3 px-6 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:px-12 sm:pb-10">
+        <p className="pl-foot self-start whitespace-nowrap text-sm leading-relaxed text-white/55 sm:self-auto sm:pb-4">
           Unleash the aura.
         </p>
-        <div className="overflow-hidden">
+        {/* Clip only vertically (the slide-in mask); never cut digits sideways */}
+        <div className="min-w-0 max-w-full overflow-x-visible overflow-y-clip">
           <span
             ref={countRef}
-            className="pl-count display block text-[clamp(4.5rem,18vw,12rem)] leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_rgba(201,202,205,0.55)] [font-variant-numeric:tabular-nums]"
+            className="pl-count display block whitespace-nowrap text-[clamp(3.5rem,19vw,12rem)] leading-[0.85] text-transparent [-webkit-text-stroke:1.5px_rgba(201,202,205,0.55)] [font-variant-numeric:tabular-nums]"
           >
             000
           </span>
