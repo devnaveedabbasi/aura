@@ -73,7 +73,7 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({ isScrolled, onShop, 
           />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const active = activeSection === item.id;
             return (
@@ -82,7 +82,7 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({ isScrolled, onShop, 
                 href={`#${item.id}`}
                 onClick={(e) => go(e, item.id)}
                 aria-current={active ? 'location' : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors hover:text-white lg:px-4 ${
+                className={`relative whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium transition-colors hover:text-white xl:px-4 ${
                   active ? 'text-white' : 'text-white/65'
                 } ${ring}`}
               >
@@ -102,7 +102,7 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({ isScrolled, onShop, 
           <button
             type="button"
             onClick={shop}
-            className={`relative flex items-center gap-2 rounded-full bg-aura-ember px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(226,29,43,0.8)] transition-colors hover:bg-[#f2343f] active:translate-y-px ${ring}`}
+            className={`relative flex items-center gap-2 whitespace-nowrap rounded-full bg-aura-ember px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(226,29,43,0.8)] transition-colors hover:bg-[#f2343f] active:translate-y-px ${ring}`}
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{BRAND.shopLabel}</span>
@@ -115,7 +115,7 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({ isScrolled, onShop, 
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className={`flex h-11 w-11 items-center justify-center rounded-full text-white md:hidden ${ring}`}
+            className={`flex h-11 w-11 items-center justify-center rounded-full text-white lg:hidden ${ring}`}
           >
             {open ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -133,7 +133,7 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({ isScrolled, onShop, 
         <div
           id="mobile-menu"
           data-lenis-prevent
-          className="fixed inset-0 z-40 flex flex-col overscroll-contain bg-aura-bg px-6 pb-8 pt-28 md:hidden"
+          className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-aura-bg px-6 pb-8 pt-28 sm:px-10 lg:hidden"
         >
           <nav aria-label="Mobile">
             {NAV_ITEMS.map((item, i) => (

@@ -44,13 +44,13 @@ export function RangeSection({ onAsk }: RangeSectionProps) {
           </p>
         </div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 sm:gap-12 xl:grid-cols-12 xl:gap-10">
           {/* ── Stage (desktop): all six cans in one row; the chosen one steps forward ── */}
           <ul
             data-aos="zoom-out"
             data-aos-duration="1000"
             aria-label="The AURA range"
-            className="relative hidden items-end justify-center gap-[1.5%] md:flex lg:col-span-8"
+            className="relative mx-auto flex w-full max-w-3xl items-start justify-center gap-[1.5%] xl:col-span-8 xl:max-w-none"
           >
             {RANGE.map((f) => {
               const isActive = f.id === activeId;
@@ -73,7 +73,7 @@ export function RangeSection({ onAsk }: RangeSectionProps) {
                       }`}
                     />
                     <span
-                      className={`mt-3 block truncate text-center text-xs font-semibold transition-colors ${
+                      className={`mt-3 hidden text-center text-xs font-semibold leading-tight transition-colors md:block ${
                         isActive ? 'text-white' : 'text-white/45 group-hover:text-white/75'
                       }`}
                     >
@@ -86,10 +86,9 @@ export function RangeSection({ onAsk }: RangeSectionProps) {
           </ul>
 
           {/* ── Detail + picker ── */}
-          <div className="flex flex-col gap-8 lg:col-span-4">
+          <div className="grid gap-8 md:grid-cols-2 md:items-start xl:col-span-4 xl:grid-cols-1">
             <div key={active.id} className="animate-rise flex items-center gap-6">
-              <CanThumb flavor={active} decorative className="h-48 w-auto shrink-0 md:hidden" />
-              <div aria-live="polite">
+                            <div aria-live="polite">
                 <h3
                   className="display text-[clamp(2rem,4vw,3rem)] transition-colors"
                   style={{ color: active.id === 'classic-aura' ? '#fff' : active.color }}
@@ -100,7 +99,7 @@ export function RangeSection({ onAsk }: RangeSectionProps) {
               </div>
             </div>
 
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2" aria-label="Choose a flavour">
+            <ul className="grid grid-cols-2 gap-2 md:row-span-2" aria-label="Choose a flavour">
               {RANGE.map((f, i) => {
                 const isActive = f.id === activeId;
                 return (
@@ -109,7 +108,7 @@ export function RangeSection({ onAsk }: RangeSectionProps) {
                       type="button"
                       onClick={() => setActiveId(f.id)}
                       aria-pressed={isActive}
-                      className={`flex w-full min-w-0 items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
+                      className={`flex h-full w-full min-w-0 items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
                         isActive
                           ? 'border-white/40 bg-white/10 text-white'
                           : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white'
@@ -130,7 +129,7 @@ export function RangeSection({ onAsk }: RangeSectionProps) {
             <button
               type="button"
               onClick={() => onAsk(active.id)}
-              className="group inline-flex items-center justify-center gap-2 self-start rounded-full bg-aura-ember px-7 py-4 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(226,29,43,0.9)] transition-colors hover:bg-[#f2343f] active:translate-y-px"
+              className="group inline-flex items-center justify-center gap-2 justify-self-start rounded-full bg-aura-ember px-7 py-4 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(226,29,43,0.9)] transition-colors hover:bg-[#f2343f] active:translate-y-px"
             >
               Ask about {active.name}
               <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

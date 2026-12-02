@@ -47,7 +47,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
   return (
     <div
       data-lenis-prevent
-      className="fixed inset-0 z-60 flex items-center justify-center overflow-y-auto overscroll-contain bg-black/80 p-4 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-60 flex justify-center overflow-y-auto overscroll-contain bg-black/80 p-3 backdrop-blur-md sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -56,7 +56,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="shop-title"
-        className="animate-rise relative w-full max-w-3xl rounded-[1.75rem] border border-white/10 bg-[#120909] p-6 text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,1)] sm:p-9"
+        className="animate-rise relative my-auto w-full max-w-3xl rounded-3xl border border-white/10 bg-[#120909] p-5 text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,1)] sm:rounded-[1.75rem] sm:p-9"
       >
         <button
           ref={closeRef}
@@ -82,21 +82,21 @@ export const ShopModal: React.FC<ShopModalProps> = ({
                   type="button"
                   onClick={() => setSelectedId(f.id)}
                   aria-pressed={isSelected}
-                  className={`flex w-full min-w-0 flex-col items-center gap-2 rounded-2xl border px-1.5 pb-2.5 pt-3 text-center transition-colors ${
+                  className={`flex h-full w-full min-w-0 flex-col items-center gap-2 rounded-2xl border px-1.5 pb-2.5 pt-3 text-center transition-colors ${
                     isSelected ? 'border-white/40 bg-white/10' : 'border-white/10 hover:border-white/25'
                   }`}
                 >
-                  <CanThumb flavor={f} decorative className="h-24 w-auto" />
-                  <span className="w-full truncate text-[11px] font-semibold text-white/85 sm:text-xs">{f.name}</span>
+                  <CanThumb flavor={f} decorative className="h-20 w-auto sm:h-24" />
+                  <span className="w-full text-[11px] font-semibold leading-tight text-white/85 sm:text-xs">{f.name}</span>
                 </button>
               </li>
             );
           })}
         </ul>
 
-        <div key={product.id} className="animate-rise mt-6 flex flex-col items-center gap-6 rounded-2xl border border-white/10 p-5 sm:flex-row">
-          <CanThumb flavor={product} className="h-44 w-auto shrink-0" />
-          <div className="flex-1 text-center sm:text-left">
+        <div key={product.id} className="animate-rise mt-5 flex items-center gap-4 rounded-2xl border border-white/10 p-4 sm:mt-6 sm:gap-6 sm:p-5">
+          <CanThumb flavor={product} className="h-32 w-auto shrink-0 sm:h-44" />
+          <div className="min-w-0 flex-1">
             <h3 className="display text-2xl" style={{ color: product.id === 'classic-aura' ? '#fff' : product.color }}>
               {product.name}
             </h3>

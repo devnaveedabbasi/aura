@@ -265,7 +265,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 ref={textLeftRef}
                 className="order-2 flex flex-col gap-4 lg:order-1 lg:col-span-4"
               >
-                <h1 className="text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]">
+                <h1 className="text-[2.5rem] font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-[2.9rem] xl:text-[3.2rem]">
                   {textFlavor.headline}
                 </h1>
 
@@ -317,7 +317,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   }}
                 />
 
-                <div className="relative -ml-8 h-[360px] sm:h-[420px] lg:h-[450px] w-full max-w-[380px] mx-auto flex items-center justify-center">
+                <div className="relative mx-auto flex h-[300px] w-full max-w-[380px] items-center justify-center sm:h-[400px] lg:-ml-8 lg:h-[450px]">
                   {FLAVORS.map((can, i) => (
                     <div
                       key={can.id}
@@ -355,7 +355,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                           decoding="async"
                           fetchPriority={i === 0 ? 'high' : 'low'}
                           draggable={false}
-                          className="pointer-events-none relative z-10 h-[340px] sm:h-[400px] lg:h-[430px] w-auto object-contain mx-auto block"
+                          className="pointer-events-none relative z-10 mx-auto block h-[280px] w-auto object-contain sm:h-[380px] lg:h-[430px]"
                           style={{
                             filter: `drop-shadow(0 20px 30px ${theme.glowSoft})`,
                           }}
@@ -431,32 +431,32 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
           {/* Stats strip — pulled up closer to the can */}
           <div
-            className="relative -mt-32 lg:-mt-20 border-t border-white/10 backdrop-blur-sm transition-all duration-700"
+            className="relative mt-8 border-t border-white/10 lg:-mt-20 backdrop-blur-sm transition-all duration-700"
             style={{
               background: `linear-gradient(to right, ${theme.stripFrom}, ${theme.stripVia}, ${theme.stripTo})`,
             }}
           >
-            <div className="mx-auto grid max-w-none grid-cols-1 gap-0 sm:grid-cols-3">
+            <div className="mx-auto grid max-w-none grid-cols-3 gap-0">
               {currentFlavor.stats.map((s, idx) => (
                 <div
                   key={idx}
-                  className={`flex items-center justify-center gap-4 px-6 py-3 sm:py-3.5 sm:px-8 ${idx !== currentFlavor.stats.length - 1
-                    ? 'border-b border-white/10 sm:border-b-0 sm:border-r'
+                  className={`flex flex-col items-center justify-center gap-1 px-2 py-3 text-center sm:flex-row sm:gap-4 sm:px-6 sm:py-3.5 sm:text-left lg:px-8 ${idx !== currentFlavor.stats.length - 1
+                    ? 'border-r border-white/10'
                     : ''
                     }`}
                 >
                   <span
-                    className="text-4xl font-bold leading-none transition-colors duration-700 sm:text-5xl"
+                    className="text-2xl font-bold leading-none transition-colors duration-700 sm:text-4xl lg:text-5xl"
                     style={{ color: '#fff' }}
                   >
                     {s.n}
                   </span>
-                  <span className="h-10 w-px bg-white/40" />
+                  <span aria-hidden="true" className="hidden h-10 w-px bg-white/40 sm:block" />
                   <div>
-                    <p className="text-sm font-extrabold uppercase leading-tight tracking-wide text-white sm:text-base">
+                    <p className="text-[11px] font-extrabold uppercase leading-tight tracking-wide text-white sm:text-sm lg:text-base">
                       {s.title}
                     </p>
-                    <p className="mt-0.5 max-w-[170px] text-[11px] leading-snug text-white/70">
+                    <p className="mt-0.5 hidden max-w-[170px] text-[11px] leading-snug text-white/70 md:block">
                       {s.text}
                     </p>
                   </div>

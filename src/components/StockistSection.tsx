@@ -8,9 +8,9 @@ const PARTNERS = [
 ];
 
 const TOPICS = [
-  'Stocking AURA in my store',
-  'Wholesale or distribution',
-  'Hospitality or events',
+  'Stocking AURA',
+  'Wholesale / distribution',
+  'Hospitality / events',
   'General question',
 ];
 

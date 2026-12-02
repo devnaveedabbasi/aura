@@ -74,7 +74,7 @@ export default function AboutSection() {
 
         {/* Left Side: Typography */}
         <div className="flex flex-col space-y-6">
-          <h2 className="about-text text-balance text-5xl md:text-7xl font-bold text-white uppercase leading-[1.1] tracking-wide">
+          <h2 className="about-text text-balance text-[2.75rem] sm:text-6xl md:text-7xl lg:text-6xl xl:text-7xl font-bold text-white uppercase leading-[1.1] tracking-wide">
             Not Just A Drink. <br />
             <span className="text-[#FF0000] drop-shadow-[0_0_15px_rgba(255,0,0,0.5)]">
               It's Pure Adrenaline.
@@ -86,7 +86,7 @@ export default function AboutSection() {
         </div>
 
         {/* Right Side: Bento Grid */}
-        <div className="grid grid-cols-2 gap-4 md:gap-6 h-[400px] md:h-[500px]">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 h-[380px] sm:h-[460px] md:h-[520px] lg:h-[500px]">
 
           {/* Card 1 */}
           <div className="bento-card col-span-1 bg-[#111] border border-gray-800 rounded-3xl p-6 flex flex-col justify-end relative overflow-hidden group hover:border-[#FF0000] transition-colors duration-500">
