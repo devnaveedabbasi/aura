@@ -103,6 +103,12 @@
   html { overscroll-behavior: none; }
 }
 
+/* While the preloader is up the page must not scroll */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

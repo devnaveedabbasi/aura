@@ -52,6 +52,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       smoothWheel: true,
     });
     window.__lenis = lenis;
+    // The preloader may still be up; it calls lenis.start() when it lifts
+    if (document.documentElement.classList.contains('is-loading')) lenis.stop();
 
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

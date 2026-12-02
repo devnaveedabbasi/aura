@@ -53,6 +53,7 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({ isScrolled, onShop, 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
       <div
+        data-intro="header"
         className={`relative z-50 mx-auto flex w-full max-w-[1280px] items-center justify-between rounded-full px-3 py-2 transition-[background-color,box-shadow,backdrop-filter] duration-300 sm:px-6 ${
           solid ? 'bg-black/85 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md' : 'bg-transparent'
         }`}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HeaderNavbar } from './components/HeaderNavbar';
@@ -11,6 +11,7 @@ import { StockistSection } from './components/StockistSection';
 import { SiteFooter } from './components/SiteFooter';
 import { ShopModal } from './components/ShopModal';
 import SmoothScroll from './components/Smoothscroll';
+import { Preloader } from './components/Preloader';
 import { scrollToTarget } from './lib/scroll';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,8 +24,50 @@ export default function App() {
   const [shopOpen, setShopOpen] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState('classic-aura');
 
+  const [revealed, setRevealed] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
+
   const glowRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+
+  // Hero intro, part 1: park the hero pieces before first paint (hidden under the loader)
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.set('[data-intro="header"]', { yPercent: -140, autoAlpha: 0 });
+    gsap.set('[data-intro="title"]', { yPercent: 105 });
+    gsap.set('[data-intro="sub"], [data-intro="cta"]', { y: 24, autoAlpha: 0 });
+    gsap.set('[data-intro="can"]', { y: 90, scale: 0.82, rotate: -8, autoAlpha: 0 });
+    gsap.set('[data-intro="feature"]', { x: 36, autoAlpha: 0 });
+    gsap.set('[data-intro="stats"]', { yPercent: 100 });
+  }, []);
+
+  // Hero intro, part 2: play as the loader's curtain lifts
+  useEffect(() => {
+    if (!revealed) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const all = '[data-intro]';
+    const tl = gsap.timeline({
+      defaults: { ease: 'power4.out' },
+      // hand the elements back to their own animations (hero crossfade, hover, etc.)
+      onComplete: () => gsap.set(all, { clearProps: 'transform,opacity,visibility' }),
+    });
+    tl.to('[data-intro="can"]', { y: 0, scale: 1, rotate: 0, autoAlpha: 1, duration: 1.4, ease: 'expo.out' }, 0.15)
+      .to('[data-intro="title"]', { yPercent: 0, duration: 1.1 }, 0.35)
+      .to('[data-intro="sub"]', { y: 0, autoAlpha: 1, duration: 0.9 }, 0.55)
+      .to('[data-intro="cta"]', { y: 0, autoAlpha: 1, duration: 0.9 }, 0.65)
+      .to('[data-intro="feature"]', { x: 0, autoAlpha: 1, duration: 0.9, stagger: 0.1 }, 0.6)
+      .to('[data-intro="stats"]', { yPercent: 0, duration: 1 }, 0.75)
+      .to('[data-intro="header"]', { yPercent: 0, autoAlpha: 1, duration: 1 }, 0.85);
+    return () => {
+      tl.kill();
+    };
+  }, [revealed]);
+
+  const handleReveal = useCallback(() => setRevealed(true), []);
+  const handleLoaderDone = useCallback(() => {
+    setLoaderDone(true);
+    ScrollTrigger.refresh();
+  }, []);
 
   // Navbar tint: state only changes when the value flips
   useEffect(() => {
@@ -97,6 +140,8 @@ export default function App() {
 
   return (
     <SmoothScroll>
+      {!loaderDone && <Preloader onReveal={handleReveal} onDone={handleLoaderDone} />}
+
       <a href="#main" className="skip-link">
         Skip to content
       </a>

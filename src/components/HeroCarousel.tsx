@@ -265,15 +265,21 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 ref={textLeftRef}
                 className="order-2 flex flex-col gap-4 lg:order-1 lg:col-span-4"
               >
-                <h1 className="text-[2.5rem] font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-[2.9rem] xl:text-[3.2rem]">
-                  {textFlavor.headline}
-                </h1>
+                {/* Mask so the intro can raise the headline from below */}
+                <div className="overflow-hidden pb-1">
+                  <h1
+                    data-intro="title"
+                    className="text-[2.5rem] font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-[2.9rem] xl:text-[3.2rem]"
+                  >
+                    {textFlavor.headline}
+                  </h1>
+                </div>
 
-                <p className="max-w-md text-sm leading-relaxed text-white/85">
+                <p data-intro="sub" className="max-w-md text-sm leading-relaxed text-white/85">
                   {textFlavor.subline}
                 </p>
 
-                <div className="mt-2 flex flex-wrap gap-3">
+                <div data-intro="cta" className="mt-2 flex flex-wrap gap-3">
                   <button
                     onClick={onExploreFlavors}
                     className="rounded-md border border-white/10 px-7 py-3 text-sm font-bold uppercase tracking-widest text-white transition-[background,box-shadow,transform] duration-500 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -317,7 +323,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   }}
                 />
 
-                <div className="relative mx-auto flex h-[300px] w-full max-w-[380px] items-center justify-center sm:h-[400px] lg:-ml-8 lg:h-[450px]">
+                <div data-intro="can" className="relative mx-auto flex h-[300px] w-full max-w-[380px] items-center justify-center sm:h-[400px] lg:-ml-8 lg:h-[450px]">
                   {FLAVORS.map((can, i) => (
                     <div
                       key={can.id}
@@ -415,6 +421,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 {textFlavor.features.map((f, idx) => (
                   <div
                     key={idx}
+                    data-intro="feature"
                     className="border-b border-white/15 pb-4 last:border-b-0 last:pb-0"
                   >
                     <h3 className="mb-1 text-lg font-extrabold uppercase tracking-widest text-white">
@@ -431,12 +438,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
           {/* Stats strip — pulled up closer to the can */}
           <div
-            className="relative mt-8 border-t border-white/10 lg:-mt-20 backdrop-blur-sm transition-all duration-700"
+            className="relative mt-8 overflow-hidden border-t border-white/10 lg:-mt-20 backdrop-blur-sm transition-[background] duration-700"
             style={{
               background: `linear-gradient(to right, ${theme.stripFrom}, ${theme.stripVia}, ${theme.stripTo})`,
             }}
           >
-            <div className="mx-auto grid max-w-none grid-cols-3 gap-0">
+            <div data-intro="stats" className="mx-auto grid max-w-none grid-cols-3 gap-0">
               {currentFlavor.stats.map((s, idx) => (
                 <div
                   key={idx}
